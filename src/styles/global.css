@@ -1,0 +1,101 @@
+/* ========== DESIGN TOKENS ========== */
+:root {
+  --bg: #0b1220;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-strong: rgba(255, 255, 255, 0.1);
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+/* ========== BASE RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: ui-sans-serif, system-ui, -apple-system;
+}
+
+body {
+  background: radial-gradient(
+      circle at top,
+      #111827 0%,
+      var(--bg) 50%,
+      #050814 100%
+  );
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ========== GLOBAL UTILITIES ========== */
+.container {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  padding: 16px;
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  background: var(--panel-strong);
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-weight: 500;
+}
+
+button:hover {
+  background: var(--primary-hover);
+  transform: scale(1.02);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: white;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input:focus {
+  border-color: var(--primary);
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+}
+
+.nav-brand {
+  font-weight: 800;
+  font-size: 20px;
+  background: linear-gradient(to right, #fff, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

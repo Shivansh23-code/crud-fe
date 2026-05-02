@@ -1,0 +1,149 @@
+/* Custom properties for easy color management */
+:root {
+  --primary-glow: #6366f1;
+  --secondary-glow: #a855f7;
+  --bg-dark: #212135;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+.auth-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-dark);
+  background-image: 
+    radial-gradient(circle at 50% -20%, rgba(99, 102, 241, 0.15), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(168, 85, 247, 0.08), transparent 35%);
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 80px;
+  border-radius: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  
+  /* Multi-layered shadow for depth */
+  box-shadow: 
+    0 4px 24px -1px rgba(0, 0, 0, 0.2),
+    0 20px 40px -4px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              border-color 0.3s ease;
+}
+
+.auth-box:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-8px);
+}
+
+.auth-box h2 {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 14px 16px;
+  box-sizing: border-box; /* Ensures padding doesn't break width */
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.auth-box input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.auth-box input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--primary-glow);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.auth-box button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border-radius: 12px;
+  border: none;
+  background: #ffffff; /* Contrast approach: White button on dark UI */
+  color: #000000;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.auth-box button:hover {
+  background: #f4f4f5;
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.auth-box button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.button-group{
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.button-group button{
+  flex: 1;
+  margin-top: 0 !important;
+}
+
+.btn-secondary{
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  transform: translateY(-1px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .auth-box {
+    width: 90%;      
+    padding: 32px;   
+    gap: 18px;       
+  }
+
+  .auth-box h2 {
+    font-size: 24px;
+     
+  }
+
+  .button-group {
+    flex-direction: column; 
+    gap: 16px;
+  }
+
+}
